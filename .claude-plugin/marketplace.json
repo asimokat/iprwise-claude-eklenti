@@ -8,9 +8,9 @@
   "plugins": [
     {
       "name": "iprwise",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "source": "./",
-      "description": "Country IP facts for 191 jurisdictions with official sources, international filing routes, statutory deadlines, official trademark fees, WIPO Madrid/Hague/PCT intelligence, 25,000+ IP attorneys, open cross-border IP tasks, IP office news and Nice 2027 checks (25 read-only tools), with four skills for foreign associates, filing strategy, refusal triage and IP watch."
+      "description": "IPRwise: Trademark, Patent & WIPO IP (25 read-only tools) - country IP facts for 191 jurisdictions with official sources, Paris/PCT/Madrid/Hague filing routes, USPTO/EUIPO/EPO/TURKPATENT deadlines & official trademark fees, WIPO provisional refusal & office action triage, Nice 2027 goods/services check, trademark watch, non-use & domain gaps, 25,000+ IP attorneys and open cross-border IP tasks."
     }
   ]
 }
