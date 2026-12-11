@@ -125,6 +125,20 @@ Use the `www.` address exactly as written.
 - Limits: 300 tool calls a day per account; within that, up to 20 calls/day for directory tools (`find_attorneys`, `attorney_profile`; `find_attorneys` pagination `offset <= 200`), and up to 60 calls/day each for live search tools (`competitor_filings`, `non_use_candidates`, `madrid_portfolio`, `pct_applicant_tracker`, `madrid_refusals`, `hague_designs`, `madrid_mark`, `epo_patent_search`, `epo_patent_dossier`). They reset at 00:00 UTC.
 - Overview: https://www.iprwise.com/ai · Privacy policy (section 4, "AI assistants connected to your account"): https://www.iprwise.com/privacy · Terms: https://www.iprwise.com/terms
 
+## Attorney Directory Data Sources, Legal Basis & Opt-Out
+
+The attorney directory tools (`find_attorneys` and `attorney_profile`) return public professional directory links and never expose unverified personal email addresses or phone numbers in tool output (up to 20 directory calls/day and pagination capped at `offset <= 200`).
+
+- **Data sources:**
+  1. **Registered IPRwise Members:** Trademark attorneys, patent attorneys, and IP lawyers who register on IPRwise, pass KYC identity/credential verification, and opt in to public directory visibility (`https://www.iprwise.com/professionals`).
+  2. **Official Statutory & Public IP Registers:** Public professional representative records compiled from official/public sources — the **European Patent Office (EPO) list of professional representatives**, the **Eurasian Patent Organization (EAPO) representative register**, and other **public IP practitioner business listings** (`https://www.iprwise.com/directory`).
+- **Legal basis (GDPR & KVKK):**
+  - For registered IPRwise members: **consent** and **performance of requested platform services** (GDPR Art. 6(1)(a) & 6(1)(b); Turkish KVKK No. 6698 Art. 5(1) & 5(2)(c)).
+  - For public statutory/professional register entries: **legitimate interest** in cross-border professional transparency and facilitating IP representation using information manifestly made public by official registers and firms (GDPR Art. 6(1)(f); KVKK Art. 5(2)(d) & 5(2)(f)).
+- **Opt-out & immediate removal:**
+  - **Self-service removal form:** Open any directory profile page (`https://www.iprwise.com/directory/<slug>`) and click **`Request removal`** to hide the listing immediately. Once hidden, the record is excluded immediately from both the website and all plugin/MCP tools (`find_attorneys`, `attorney_profile`).
+  - **Direct email request:** Send an opt-out or GDPR/KVKK erasure request at any time to **`info@iprwise.com`** (GDPR Art. 17 & 21 / KVKK Art. 11). Registered members can also withdraw directory display consent in account settings (`https://www.iprwise.com/profile`) or consult `https://www.iprwise.com/privacy`.
+
 ## Check the connection
 
 Ask Claude: "Is Türkiye a member of the Madrid Protocol, and since when?" Claude should call `filing_routes` and answer: member since 1 January 1999.
@@ -143,6 +157,7 @@ Bu eklenti Claude'u [IPRwise](https://www.iprwise.com)'a ([iprwise.com/ai](https
 - **27 aletin tamamı yalnız okur (`readOnlyHint: true`);** IPRwise'a hiçbir şey yazmaz. Soru metni ve alet girdileri sunucuda kaydedilmez.
 - **Üye aletleri** (`domain_gaps`, `madrid_renewals`, `madrid_office_leads`, `madrid_portfolio`, `mark_watch_matches`) sitedeki kuralla çalışır: üye yalnız profilindeki ülkenin ofisini görür; doğrulanmamış üye ilk 10 satırı ve toplamı, doğrulanmış üye tam listeyi görür.
 - **Saklama:** günlük sayaç 12 ay sonra, süresi dolan bağlantı kayıtları 30 gün içinde silinir. Ayrıntı: [gizlilik metni, 4. bölüm](https://www.iprwise.com/kvkk).
+- **Vekil dizini kaynakları, hukuki sebep ve çıkış (opt-out):** `find_attorneys` ve `attorney_profile`, doğrulanmış IPRwise üyeleri (açık rıza ve sözleşme ifası — GDPR m. 6(1)(a)/(b), KVKK m. 5(1), 5(2)(c)) ile EPO, EAPO ve kamuya açık mesleki listelerden derlenen kamusal vekil kayıtlarını (meşru menfaat / alenileştirilmiş veri — GDPR m. 6(1)(f), KVKK m. 5(2)(d)/(f)) gösterir; ham e-posta veya telefon döndürmez. Listelenen her kişi kendi profil sayfasındaki (`https://www.iprwise.com/directory/<slug>`) **Request removal** formuyla veya **`info@iprwise.com`** adresine yazarak kaydını anında gizleyebilir/sildirebilir.
 - **Sınır:** hesap başına günde 300 çağrı (00:00 UTC'de sıfırlanır).
 
 ## License

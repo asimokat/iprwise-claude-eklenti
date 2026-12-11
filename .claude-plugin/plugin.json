@@ -1,8 +1,8 @@
 {
   "name": "iprwise",
   "displayName": "IPRwise: Trademark, Patent & WIPO IP",
-  "version": "1.3.2",
-  "description": "Connects Claude to IPRwise for global brand protection, trademark, patent and design IP intelligence (27 read-only tools): 191-country IP rules with official sources and verbatim quotes, international filing routes (Paris, PCT, Madrid, Hague, EUIPO, Benelux, EPO, EAPO, OAPI, ARIPO), statutory deadlines, official trademark filing costs and fees, EPO Open Patent Services (OPS) global patent search and INPADOC family/legal status dossiers, WIPO Madrid, Hague and PCT data, 25,000+ verified IP lawyers and attorneys, open cross-border IP tasks, IP office announcements, Nice 2027 checks and member office/watch tools. Includes four skills: foreign associate instruction, international filing strategy, provisional refusal triage, and IP watch & practice digest.",
+  "version": "1.3.3",
+  "description": "Connects Claude to IPRwise for global brand protection, trademark, patent and design IP intelligence (27 read-only tools): 191-country IP rules with official sources and verbatim quotes, international filing routes (Paris, PCT, Madrid, Hague, EUIPO, Benelux, EPO, EAPO, OAPI, ARIPO), statutory deadlines, official trademark filing costs and fees, EPO Open Patent Services (OPS) global patent search and INPADOC family/legal status dossiers, WIPO Madrid, Hague and PCT data, 25,000+ IP lawyers and attorneys, open cross-border IP tasks, IP office announcements, Nice 2027 checks and member office/watch tools. Includes four skills: foreign associate instruction, international filing strategy, provisional refusal triage, and IP watch & practice digest. Attorney directory data is sourced from consented KYC-verified IPRwise member profiles (GDPR Art. 6(1)(a)/(b) consent & contract) and official/public IP practitioner registers including EPO and EAPO representative lists (GDPR Art. 6(1)(f) legitimate interest; KVKK Art. 5(2)(d)/(f)); listed practitioners can opt out immediately via the Request removal button on any directory profile page or via the support email in the README and privacy policy.",
   "author": {
     "name": "IPRwise",
     "url": "https://www.iprwise.com"
@@ -37,7 +37,7 @@
     "non-use cancellation",
     "turkpatent"
   ],
-  "icon": "./assets/iprwise-512.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://www.iprwise.com/ai",
   "supportUrl": "https://www.iprwise.com/legal?doc=faq",
   "privacyPolicyUrl": "https://www.iprwise.com/privacy",
