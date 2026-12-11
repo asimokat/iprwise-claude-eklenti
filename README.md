@@ -6,7 +6,7 @@
 
 ![IPRwise](assets/iprwise-512.png)
 
-This plugin connects Claude to [IPRwise](https://www.iprwise.com) ([iprwise.com/ai](https://www.iprwise.com/ai)), the global network of IP attorneys. Claude writes the answer; IPRwise supplies checked reference data with its sources: country IP facts for 191 jurisdictions quoted from official sources, international filing routes, statutory deadline and official trademark fee calculators, EPO Open Patent Services (OPS) global patent search and INPADOC family/legal status dossiers, the IPRwise attorney directory, open cross-border IP requests, IP office announcements, Nice Classification 2027 checks, and WIPO Madrid, Hague and PCT data.
+This plugin connects Claude to [IPRwise](https://www.iprwise.com) ([iprwise.com/ai](https://www.iprwise.com/ai)) for global brand, patent, and industrial design protection across a verified network of IP lawyers and trademark/patent attorneys. Claude writes the answer; IPRwise supplies checked reference data with official sources: country IP facts for 191 jurisdictions quoted from official sources, international filing routes, statutory deadline and trademark filing cost/fee calculators, EPO Open Patent Services (OPS) global patent search and INPADOC family/legal status dossiers, 25,000+ IP lawyers and attorneys, open cross-border IP requests, IP office announcements, Nice Classification 2027 checks, and WIPO Madrid, Hague and PCT data.
 
 For Google Antigravity, Gemini CLI, Qwen Code, OpenAI Codex, Cursor, VS Code / GitHub Copilot, Cline, Kiro, Windsurf, Zed and Goose, see the multi-client repository: [asimokat/iprwise-eklenti](https://github.com/asimokat/iprwise-eklenti).
 
@@ -122,7 +122,7 @@ Use the `www.` address exactly as written.
 - Member tools use the country and verification status in your IPRwise profile to show the same lists you see on the website, and `mark_watch_matches` reads the watch list you saved on IPRwise. The connector cannot change your profile or watch list and cannot see your other private data, such as your messages, private task files or payment details.
 - IPRwise keeps a daily call counter for each account (total calls, calls per tool, calls per client application) and deletes it 12 months after the day it covers.
 - Codes and tokens are stored only as SHA-256 hashes. Authorization codes expire after 5 minutes, access tokens after 1 hour, refresh tokens after 30 days; expired records are deleted within 30 days. Application registrations are deleted 12 months after their last use.
-- Limits: 300 tool calls a day per account; within that, up to 60 calls each for live search tools (`find_attorneys`, `competitor_filings`, `non_use_candidates`, `madrid_portfolio`, `pct_applicant_tracker`, `madrid_refusals`, `hague_designs`, `madrid_mark`, `epo_patent_search`, `epo_patent_dossier`). They reset at 00:00 UTC.
+- Limits: 300 tool calls a day per account; within that, up to 20 calls/day for directory tools (`find_attorneys`, `attorney_profile`; `find_attorneys` pagination `offset <= 200`), and up to 60 calls/day each for live search tools (`competitor_filings`, `non_use_candidates`, `madrid_portfolio`, `pct_applicant_tracker`, `madrid_refusals`, `hague_designs`, `madrid_mark`, `epo_patent_search`, `epo_patent_dossier`). They reset at 00:00 UTC.
 - Overview: https://www.iprwise.com/ai · Privacy policy (section 4, "AI assistants connected to your account"): https://www.iprwise.com/privacy · Terms: https://www.iprwise.com/terms
 
 ## Check the connection
