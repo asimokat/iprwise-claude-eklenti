@@ -6,7 +6,7 @@
 
 ![IPRwise](assets/iprwise-512.png)
 
-This plugin connects Claude to [IPRwise](https://www.iprwise.com) ([iprwise.com/ai](https://www.iprwise.com/ai)) for global brand, patent, and industrial design protection across a verified network of IP lawyers and trademark/patent attorneys. Claude writes the answer; IPRwise supplies checked reference data with official sources: country IP facts for 191 jurisdictions quoted from official sources, international filing routes, statutory deadline and trademark filing cost/fee calculators, EPO Open Patent Services (OPS) global patent search and INPADOC family/legal status dossiers, 25,000+ IP lawyers and attorneys, open cross-border IP requests, IP office announcements, Nice Classification 2027 checks, and WIPO Madrid, Hague and PCT data.
+This plugin connects Claude to [IPRwise](https://www.iprwise.com) ([iprwise.com/ai](https://www.iprwise.com/ai)) for global brand, patent, and industrial design protection across a verified network of IP lawyers and trademark/patent attorneys. Claude writes the answer; IPRwise supplies checked reference data with official sources: country IP facts for 191 jurisdictions quoted from official sources, international filing routes, statutory deadline and trademark filing cost/fee calculators, EPO Open Patent Services (OPS) global patent search and INPADOC family/legal status dossiers, 25,000+ IP lawyers and attorneys, open cross-border IP requests, IP office announcements, Nice Classification 2027 checks, goods and services wording and translations from WIPO's Madrid Goods & Services Manager (MGS), and WIPO Madrid, Hague and PCT data.
 
 For Google Antigravity, Gemini CLI, Qwen Code, OpenAI Codex, Cursor, VS Code / GitHub Copilot, Cline, Kiro, Windsurf, Zed and Goose, see the multi-client repository: [asimokat/iprwise-eklenti](https://github.com/asimokat/iprwise-eklenti).
 
@@ -16,15 +16,15 @@ For Google Antigravity, Gemini CLI, Qwen Code, OpenAI Codex, Cursor, VS Code / G
 
 | Part | What it does |
 |---|---|
-| `iprwise` connector | Connects to `https://www.iprwise.com/mcp`. 27 read-only tools (below). |
+| `iprwise` connector | Connects to `https://www.iprwise.com/mcp`. 28 read-only tools (below). |
 | `foreign-associate` skill | How to choose and instruct an attorney in another country: check the country's rules, deadlines and official fees, shortlist on IPRwise, write the instruction letter. |
-| `filing-strategy` skill | How to plan filings across several countries: Paris priority, Madrid, Hague, PCT and regional routes, statutory deadlines, official trademark fees, EPO/INPADOC patent family checks, country rules and Nice 2027 wording. |
-| `refusal-triage` skill | How to triage a WIPO Madrid provisional refusal or national office action: inspect the registration and refusal, compute the response deadline, check office refusal patterns and cut terms, verify POA/local-agent rules, shortlist counsel and draft a brief. |
+| `filing-strategy` skill | How to plan filings across several countries: Paris priority, Madrid, Hague, PCT and regional routes, statutory deadlines, official trademark fees, EPO/INPADOC patent family checks, country rules, Nice 2027 wording and the WIPO MGS wording of the specification in the filing language. |
+| `refusal-triage` skill | How to triage a WIPO Madrid provisional refusal or national office action: inspect the registration and refusal, compute the response deadline, check office refusal patterns, cut terms and the office's acceptance of replacement terms in WIPO MGS, verify POA/local-agent rules, shortlist counsel and draft a brief. |
 | `ip-watch-and-leads` skill | How to audit a company's or competitor's Madrid, PCT and EPO/INPADOC patent portfolio (including non-use candidates) or run a daily practice digest of incoming refusals, renewals, domain gaps, watch matches and open tasks for an attorney's jurisdiction. |
 
 ## Tools
 
-All 27 tools are read-only (`readOnlyHint: true`). None writes anything to IPRwise. Tools under **Member office and watch tools** follow the exact visibility rules of iprwise.com: only the office of the country in the signed-in member's IPRwise profile, showing the first 10 rows with the total for unverified members and the full list for verified members.
+All 28 tools are read-only (`readOnlyHint: true`). None writes anything to IPRwise. Tools under **Member office and watch tools** follow the exact visibility rules of iprwise.com: only the office of the country in the signed-in member's IPRwise profile, showing the first 10 rows with the total for unverified members and the full list for verified members.
 
 **Reference, directory and marketplace (7)**
 
@@ -52,7 +52,7 @@ All 27 tools are read-only (`readOnlyHint: true`). None writes anything to IPRwi
 | `epo_patent_search` | Searches 100M+ global patent publications (`EP`, `WO`, `US`, `CN`, `JP`, `KR`, `DE`, `GB`, `TR`, etc.) via official EPO Open Patent Services (OPS v3.2) by title/abstract keywords, applicant, inventor, IPC/CPC class, country code, publication date range, or raw CQL, with bibliographic summaries and Espacenet links. |
 | `epo_patent_dossier` | Complete patent dossier for any publication number (`EP1000000A1`, `WO2025012345A1`, `US10123456B2`, `TR202012345A2`): bibliographic data & abstract, INPADOC worldwide patent family members + major-hub jurisdiction coverage/gap snapshot, and INPADOC legal status events (grants, national phase entries, EP validations, lapses) with official Espacenet links. |
 
-**WIPO Madrid, Hague and PCT data (11)**
+**WIPO Madrid, Hague and PCT data (12)**
 
 | Tool | What it returns |
 |---|---|
@@ -61,6 +61,7 @@ All 27 tools are read-only (`readOnlyHint: true`). None writes anything to IPRwi
 | `madrid_office_scorecard` | How an office treats Madrid designations: refusal counts and outcomes, time to first decision, median days to closure and refusal rates by Nice class. |
 | `madrid_top_representatives` | Most active Madrid representatives (new international filings and subsequent designations) in the last 30 days, with their main clients. |
 | `goods_services_terms` | Goods and services terms cut, objected to or restricted by offices in Madrid designations, by Nice class. |
+| `madrid_goods_services` | Live lookup in WIPO's Madrid Goods & Services Manager (MGS), up to 30 terms or Nice basic numbers per call: Nice class, basic number, every MGS spelling (some entries have two), the official wording in another MGS language (Turkish, German, Chinese, Japanese and 20 more) and whether a chosen office accepts each spelling, with a ready list per class for the specification. |
 | `competitor_filings` | Recent Madrid filings (last 60 days) and the Madrid portfolio of a company or brand, with designated countries. |
 | `brand_expansions` | New international registrations and subsequent designations: brands designating new countries via Madrid. |
 | `non_use_candidates` | Madrid registrations old enough for a non-use cancellation action in 17 jurisdictions, ranked, citing the statute. A candidate is not proof of non-use. |
@@ -118,11 +119,12 @@ Use the `www.` address exactly as written.
 ## What it sends and keeps
 
 - The plugin connects only to `https://www.iprwise.com/mcp`. It contains no hooks, no local server and no programs.
+- `madrid_goods_services` sends only the goods and services terms of the call to WIPO's Madrid Goods & Services Manager (`webaccess.wipo.int`) to look them up; nothing about your account is sent. The server keeps MGS answers in memory for up to 12 hours (not on disk) so that a repeated lookup does not ask WIPO again.
 - The text of your questions and tool arguments is not stored. For each tool call the server log keeps the tool name, the duration, the size of the answer, whether an error occurred, the client application's name and a shortened account identifier.
 - Member tools use the country and verification status in your IPRwise profile to show the same lists you see on the website, and `mark_watch_matches` reads the watch list you saved on IPRwise. The connector cannot change your profile or watch list and cannot see your other private data, such as your messages, private task files or payment details.
 - IPRwise keeps a daily call counter for each account (total calls, calls per tool, calls per client application) and deletes it 12 months after the day it covers.
 - Codes and tokens are stored only as SHA-256 hashes. Authorization codes expire after 5 minutes, access tokens after 1 hour, refresh tokens after 30 days; expired records are deleted within 30 days. Application registrations are deleted 12 months after their last use.
-- Limits: 300 tool calls a day per account; within that, up to 20 calls/day for directory tools (`find_attorneys`, `attorney_profile`; `find_attorneys` pagination `offset <= 200`), and up to 60 calls/day each for live search tools (`competitor_filings`, `non_use_candidates`, `madrid_portfolio`, `pct_applicant_tracker`, `madrid_refusals`, `hague_designs`, `madrid_mark`, `epo_patent_search`, `epo_patent_dossier`). They reset at 00:00 UTC.
+- Limits: 300 tool calls a day per account; within that, up to 20 calls/day for directory tools (`find_attorneys`, `attorney_profile`; `find_attorneys` pagination `offset <= 200`), and up to 60 calls/day each for live search tools (`competitor_filings`, `non_use_candidates`, `madrid_portfolio`, `pct_applicant_tracker`, `madrid_refusals`, `hague_designs`, `madrid_mark`, `epo_patent_search`, `epo_patent_dossier`), and up to 30 calls/day for `madrid_goods_services` (at most 30 terms per call). They reset at 00:00 UTC.
 - Overview: https://www.iprwise.com/ai · Privacy policy (section 4, "AI assistants connected to your account"): https://www.iprwise.com/privacy · Terms: https://www.iprwise.com/terms
 
 ## Attorney Directory Data Sources, Legal Basis & Opt-Out
@@ -147,15 +149,16 @@ The tools return reference information, not legal advice. Rules and fees change;
 
 ## Türkçe
 
-Bu eklenti Claude'u [IPRwise](https://www.iprwise.com)'a ([iprwise.com/ai](https://www.iprwise.com/ai) — dünya genelindeki fikri mülkiyet vekilleri ağı) bağlar. Cevabı Claude yazar; IPRwise kaynağıyla doğrulanmış veriyi sunar: 191 yargı çevresi için resmî kaynaktan birebir alıntılı ülke bilgileri, uluslararası başvuru yolları, tatil takvimli yasal süre ve resmî marka harcı hesaplayıcıları, Avrupa Patent Ofisi (EPO OPS v3.2) küresel patent araması ile INPADOC patent ailesi ve hukuki durum dosyası, 25.000+ kayıtlı IPRwise vekil rehberi, açık sınır ötesi iş talepleri (`open_tasks`), IP ofisi duyuruları, Nice 2027 değişiklikleri ile WIPO Madrid, Lahey ve PCT verileri (**27 salt okunur alet** ve **4 skill**: yabancı vekil seçimi/talimatı, çok ülkeli başvuru stratejisi, geçici ret analizi ve portföy/ofis izleme özeti).
+Bu eklenti Claude'u [IPRwise](https://www.iprwise.com)'a ([iprwise.com/ai](https://www.iprwise.com/ai) — dünya genelindeki fikri mülkiyet vekilleri ağı) bağlar. Cevabı Claude yazar; IPRwise kaynağıyla doğrulanmış veriyi sunar: 191 yargı çevresi için resmî kaynaktan birebir alıntılı ülke bilgileri, uluslararası başvuru yolları, tatil takvimli yasal süre ve resmî marka harcı hesaplayıcıları, Avrupa Patent Ofisi (EPO OPS v3.2) küresel patent araması ile INPADOC patent ailesi ve hukuki durum dosyası, 25.000+ kayıtlı IPRwise vekil rehberi, açık sınır ötesi iş talepleri (`open_tasks`), IP ofisi duyuruları, Nice 2027 değişiklikleri, WIPO Madrid Mal ve Hizmet Yöneticisi'nden (MGS) resmî mal/hizmet ifadeleri ve çevirileri ile WIPO Madrid, Lahey ve PCT verileri (**28 salt okunur alet** ve **4 skill**: yabancı vekil seçimi/talimatı, çok ülkeli başvuru stratejisi, geçici ret analizi ve portföy/ofis izleme özeti).
 
 - **Kurulum (claude.ai ve masaüstü):** Customize → Plugins → Add → Add marketplace → `asimokat/iprwise-claude-eklenti` → **iprwise** eklentisini kur → Connectors sekmesinde bağlan → açılan iprwise.com sayfasında IPRwise hesabınla gir ve **İzin ver**.
 - **Claude Code:** `claude plugin marketplace add asimokat/iprwise-claude-eklenti` ve `claude plugin install iprwise@iprwise`, ardından `/mcp` menüsünden giriş yap.
 - **ChatGPT:** aynı bağlayıcı ChatGPT eklentisi olarak yayında: [IPRwise on ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6add4fdcfe108191b262e938b47ad7a1).
 - **Diğer yapay zekâ araçları (Antigravity, Gemini CLI, Qwen Code, Codex, Cursor, VS Code / Copilot, Cline, Kiro, Windsurf, Zed, Goose):** çok araçlı evrensel eklenti deposu [asimokat/iprwise-eklenti](https://github.com/asimokat/iprwise-eklenti) ve genel bakış sayfası [iprwise.com/ai](https://www.iprwise.com/ai).
 - **Ücretsiz hesap yeter.** Her kullanıcı kendi IPRwise hesabıyla bağlanır.
-- **27 aletin tamamı yalnız okur (`readOnlyHint: true`);** IPRwise'a hiçbir şey yazmaz. Soru metni ve alet girdileri sunucuda kaydedilmez.
+- **28 aletin tamamı yalnız okur (`readOnlyHint: true`);** IPRwise'a hiçbir şey yazmaz. Soru metni ve alet girdileri sunucuda kaydedilmez.
 - **Üye aletleri** (`domain_gaps`, `madrid_renewals`, `madrid_office_leads`, `madrid_portfolio`, `mark_watch_matches`) sitedeki kuralla çalışır: üye yalnız profilindeki ülkenin ofisini görür; doğrulanmamış üye ilk 10 satırı ve toplamı, doğrulanmış üye tam listeyi görür.
+- **MGS (`madrid_goods_services`):** mal ve hizmet ifadelerini WIPO'nun Madrid Mal ve Hizmet Yöneticisi'nde (MGS) canlı arar; sınıfı, temel numarayı, bütün yazımları, Türkçe dahil 24 dildeki resmî karşılığı ve seçilen ofisin her yazımı kabul edip etmediğini verir. Çağrı başına en çok 30 kalem, günde 30 çağrı; WIPO'ya yalnız sorulan terimler gider.
 - **Saklama:** günlük sayaç 12 ay sonra, süresi dolan bağlantı kayıtları 30 gün içinde silinir. Ayrıntı: [gizlilik metni, 4. bölüm](https://www.iprwise.com/kvkk).
 - **Vekil dizini kaynakları, hukuki sebep ve çıkış (opt-out):** `find_attorneys` ve `attorney_profile`, doğrulanmış IPRwise üyeleri (açık rıza ve sözleşme ifası — GDPR m. 6(1)(a)/(b), KVKK m. 5(1), 5(2)(c)) ile EPO, EAPO ve kamuya açık mesleki listelerden derlenen kamusal vekil kayıtlarını (meşru menfaat / alenileştirilmiş veri — GDPR m. 6(1)(f), KVKK m. 5(2)(d)/(f)) gösterir; ham e-posta veya telefon döndürmez. Listelenen her kişi kendi profil sayfasındaki (`https://www.iprwise.com/directory/<slug>`) **Request removal** formuyla veya **`info@iprwise.com`** adresine yazarak kaydını anında gizleyebilir/sildirebilir.
 - **Sınır:** hesap başına günde 300 çağrı (00:00 UTC'de sıfırlanır).
