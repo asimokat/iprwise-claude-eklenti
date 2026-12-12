@@ -83,9 +83,11 @@ All 28 tools are read-only (`readOnlyHint: true`). None writes anything to IPRwi
 
 ### claude.ai and the Claude desktop app
 
-1. **Customize → Plugins → Add → Add marketplace**: type `asimokat/iprwise-claude-eklenti`.
-2. Install the **iprwise** plugin from the **Discover** list.
-3. In the plugin's **Connectors** tab, connect. An iprwise.com page opens: sign in with your IPRwise account (Google, LinkedIn, Microsoft or e-mail) and click **Allow**.
+- **Official Anthropic Claude Connector Directory (1-click connector):** Open **[claude.ai/directory/connectors/iprwise](https://claude.ai/directory/connectors/iprwise)**, click **Connect**, and sign in with your IPRwise account (Google, LinkedIn, Microsoft or e-mail).
+- **Full plugin with bundled IP workflow skills (`filing-strategy`, `foreign-associate`, `refusal-triage`, `ip-watch-and-leads`):**
+  1. **Customize → Plugins → Add → Add marketplace**: type `asimokat/iprwise-claude-eklenti`.
+  2. Install the **iprwise** plugin from the **Discover** list.
+  3. In the plugin's **Connectors** tab, connect. An iprwise.com page opens: sign in with your IPRwise account and click **Allow**.
 
 Installing the plugin does not sign anyone in; each user connects with their own IPRwise account. A free account is enough.
 
@@ -151,7 +153,7 @@ The tools return reference information, not legal advice. Rules and fees change;
 
 Bu eklenti Claude'u [IPRwise](https://www.iprwise.com)'a ([iprwise.com/ai](https://www.iprwise.com/ai) — dünya genelindeki fikri mülkiyet vekilleri ağı) bağlar. Cevabı Claude yazar; IPRwise kaynağıyla doğrulanmış veriyi sunar: 191 yargı çevresi için resmî kaynaktan birebir alıntılı ülke bilgileri, uluslararası başvuru yolları, tatil takvimli yasal süre ve resmî marka harcı hesaplayıcıları, Avrupa Patent Ofisi (EPO OPS v3.2) küresel patent araması ile INPADOC patent ailesi ve hukuki durum dosyası, 25.000+ kayıtlı IPRwise vekil rehberi, açık sınır ötesi iş talepleri (`open_tasks`), IP ofisi duyuruları, Nice 2027 değişiklikleri, WIPO Madrid Mal ve Hizmet Yöneticisi'nden (MGS) resmî mal/hizmet ifadeleri ve çevirileri ile WIPO Madrid, Lahey ve PCT verileri (**28 salt okunur alet** ve **4 skill**: yabancı vekil seçimi/talimatı, çok ülkeli başvuru stratejisi, geçici ret analizi ve portföy/ofis izleme özeti).
 
-- **Kurulum (claude.ai ve masaüstü):** Customize → Plugins → Add → Add marketplace → `asimokat/iprwise-claude-eklenti` → **iprwise** eklentisini kur → Connectors sekmesinde bağlan → açılan iprwise.com sayfasında IPRwise hesabınla gir ve **İzin ver**.
+- **Kurulum (claude.ai ve masaüstü):** Resmî Anthropic Claude Dizininden doğrudan bağlamak için **[claude.ai/directory/connectors/iprwise](https://claude.ai/directory/connectors/iprwise)** sayfasından **Connect**'e tıklayın; veya skill paketleriyle kurmak için Customize → Plugins → Add → Add marketplace → `asimokat/iprwise-claude-eklenti` → **iprwise** eklentisini kur → Connectors sekmesinde bağlan → açılan iprwise.com sayfasında IPRwise hesabınla gir ve **İzin ver**.
 - **Claude Code:** `claude plugin marketplace add asimokat/iprwise-claude-eklenti` ve `claude plugin install iprwise@iprwise`, ardından `/mcp` menüsünden giriş yap.
 - **ChatGPT:** aynı bağlayıcı ChatGPT eklentisi olarak yayında: [IPRwise on ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6add4fdcfe108191b262e938b47ad7a1).
 - **Diğer yapay zekâ araçları (Antigravity, Gemini CLI, Qwen Code, Codex, Cursor, VS Code / Copilot, Cline, Kiro, Windsurf, Zed, Goose):** çok araçlı evrensel eklenti deposu [asimokat/iprwise-eklenti](https://github.com/asimokat/iprwise-eklenti) ve genel bakış sayfası [iprwise.com/ai](https://www.iprwise.com/ai).
