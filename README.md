@@ -71,12 +71,9 @@ All 28 tools are read-only (`readOnlyHint: true`). None writes anything to IPRwi
 | `madrid_portfolio` | Madrid portfolio of a representative firm: mark count, open provisional refusals ordered by nearest deadline, upcoming renewals and use declarations due. |
 | `mark_watch_matches` | Newly published Madrid marks matching the member's saved similar-mark watch list on IPRwise, with opposition deadlines. Read-only; edit the watch list on the website. |
 
-## Using the plugin
-
-Add the plugin from Claude's plugin directory. The first time a tool is used, the connector asks the user to sign in with their own IPRwise account. A free account is enough.
-
 ## What it sends and keeps
 
+- Signing in with an IPRwise account (a free account is enough) is requested on first tool use.
 - The plugin connects only to the IPRwise MCP server. It contains no local server and no programs; it consists of Markdown, JSON and one icon.
 - `madrid_goods_services` sends only the goods and services terms of the call to WIPO's Madrid Goods & Services Manager to look them up; nothing about your account is sent. The server keeps MGS answers in memory for up to 12 hours (not on disk) so that a repeated lookup does not ask WIPO again.
 - The text of your questions and tool arguments is not stored. For each tool call the server log keeps the tool name, the duration, the size of the answer, whether an error occurred, the client application's name and a shortened account identifier.
@@ -98,11 +95,7 @@ The attorney directory tools (`find_attorneys` and `attorney_profile`) return pu
   - For public statutory/professional register entries: **legitimate interest** in cross-border professional transparency and facilitating IP representation using information manifestly made public by official registers and firms (GDPR Art. 6(1)(f); KVKK Art. 5(2)(d) & 5(2)(f)).
 - **Opt-out & immediate removal:**
   - **Self-service removal form:** Open any IPRwise directory profile page and click **`Request removal`** to hide the listing immediately. Once hidden, the record is excluded immediately from both the website and all plugin/MCP tools (`find_attorneys`, `attorney_profile`).
-  - **Direct email request:** Send an opt-out or GDPR/KVKK erasure request at any time to **`info@iprwise.com`** (GDPR Art. 17 & 21 / KVKK Art. 11). Registered members can also withdraw directory display consent in their IPRwise profile or consult the IPRwise privacy policy.
-
-## Check the connection
-
-Ask Claude: "Is Türkiye a member of the Madrid Protocol, and since when?" Claude should call `filing_routes` and answer: member since 1 January 1999.
+  - **Direct erasure or opt-out request:** Send an opt-out or GDPR/KVKK erasure request at any time through the support contact listed in the [Privacy policy](https://www.iprwise.com/privacy) (GDPR Art. 17 & 21 / KVKK Art. 11). Registered members can also withdraw directory display consent in their IPRwise profile.
 
 The tools return reference information, not legal advice. Rules and fees change; confirm with a local attorney before acting.
 
@@ -110,12 +103,12 @@ The tools return reference information, not legal advice. Rules and fees change;
 
 Bu eklenti Claude'u IPRwise'a (dünya genelindeki fikri mülkiyet vekilleri ağı) bağlar. Cevabı Claude yazar; IPRwise kaynağıyla doğrulanmış veriyi sunar: 191 yargı çevresi için resmî kaynaktan birebir alıntılı ülke bilgileri, uluslararası başvuru yolları, tatil takvimli yasal süre ve resmî marka harcı hesaplayıcıları, Avrupa Patent Ofisi (EPO OPS v3.2) küresel patent araması ile INPADOC patent ailesi ve hukuki durum dosyası, 25.000+ kayıtlı IPRwise vekil rehberi, açık sınır ötesi iş talepleri (`open_tasks`), IP ofisi duyuruları, Nice 2027 değişiklikleri, WIPO Madrid Mal ve Hizmet Yöneticisi'nden (MGS) resmî mal/hizmet ifadeleri ve çevirileri ile WIPO Madrid, Lahey ve PCT verileri (**28 salt okunur alet** ve **4 skill**: yabancı vekil seçimi/talimatı, çok ülkeli başvuru stratejisi, geçici ret analizi ve portföy/ofis izleme özeti).
 
-- **Kullanım:** eklentiyi Claude'un eklenti dizininden ekleyin. Bir alet ilk kez kullanıldığında bağlayıcı IPRwise hesabınızla giriş ister. Ücretsiz hesap yeter; her kullanıcı kendi IPRwise hesabıyla bağlanır.
+- **Hesap:** İlk araç kullanımında bağlayıcı IPRwise hesabıyla giriş ister. Ücretsiz hesap yeter; her kullanıcı kendi IPRwise hesabıyla bağlanır.
 - **28 aletin tamamı yalnız okur (`readOnlyHint: true`);** IPRwise'a hiçbir şey yazmaz. Soru metni ve alet girdileri sunucuda kaydedilmez.
 - **Üye aletleri** (`domain_gaps`, `madrid_renewals`, `madrid_office_leads`, `madrid_portfolio`, `mark_watch_matches`) sitedeki kuralla çalışır: üye yalnız profilindeki ülkenin ofisini görür; doğrulanmamış üye ilk 10 satırı ve toplamı, doğrulanmış üye tam listeyi görür.
 - **MGS (`madrid_goods_services`):** mal ve hizmet ifadelerini WIPO'nun Madrid Mal ve Hizmet Yöneticisi'nde (MGS) canlı arar; sınıfı, temel numarayı, bütün yazımları, Türkçe dahil 24 dildeki resmî karşılığı ve seçilen ofisin her yazımı kabul edip etmediğini verir. Çağrı başına en çok 30 kalem, günde 30 çağrı; WIPO'ya yalnız sorulan terimler gider.
 - **Saklama:** günlük sayaç 12 ay sonra, süresi dolan bağlantı kayıtları 30 gün içinde silinir. Ayrıntı IPRwise gizlilik metninin 4. bölümündedir.
-- **Vekil dizini kaynakları, hukuki sebep ve çıkış (opt-out):** `find_attorneys` ve `attorney_profile`, doğrulanmış IPRwise üyeleri (açık rıza ve sözleşme ifası — GDPR m. 6(1)(a)/(b), KVKK m. 5(1), 5(2)(c)) ile EPO, EAPO ve kamuya açık mesleki listelerden derlenen kamusal vekil kayıtlarını (meşru menfaat / alenileştirilmiş veri — GDPR m. 6(1)(f), KVKK m. 5(2)(d)/(f)) gösterir; ham e-posta veya telefon döndürmez. Listelenen her kişi IPRwise'taki kendi profil sayfasındaki **Request removal** formuyla veya **`info@iprwise.com`** adresine yazarak kaydını anında gizleyebilir/sildirebilir.
+- **Vekil dizini kaynakları, hukuki sebep ve çıkış (opt-out):** `find_attorneys` ve `attorney_profile`, doğrulanmış IPRwise üyeleri (açık rıza ve sözleşme ifası — GDPR m. 6(1)(a)/(b), KVKK m. 5(1), 5(2)(c)) ile EPO, EAPO ve kamuya açık mesleki listelerden derlenen kamusal vekil kayıtlarını (meşru menfaat / alenileştirilmiş veri — GDPR m. 6(1)(f), KVKK m. 5(2)(d)/(f)) gösterir; ham e-posta veya telefon döndürmez. Listelenen her kişi IPRwise'taki kendi profil sayfasındaki **Request removal** formuyla veya gizlilik politikasındaki iletişim adresine yazarak kaydını anında gizleyebilir/sildirebilir.
 - **Sınır:** hesap başına günde 300 çağrı (00:00 UTC'de sıfırlanır).
 
 ## License

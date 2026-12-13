@@ -31,7 +31,7 @@ If the IPRwise tools (`madrid_mark`, `madrid_refusals`, `ip_deadline`, `madrid_o
 
 4. **Check representation and power of attorney formalities.**
    - Call `country_ip_facts` for the refusing country. Check whether foreign holders must act through a local agent to file a response, what power of attorney formalities apply (simple signature, notarisation, apostille or consular legalisation, and whether post-filing submission is allowed), and the office's language.
-   - Cite the official source URL returned by `country_ip_facts` and put in quotation marks only verbatim text from its `Quote` lines. Flag notarisation, apostille or legalisation immediately when the deadline is tight.
+   - Cite the official source link returned by `country_ip_facts` and put in quotation marks only verbatim text from its `Quote` lines. Flag notarisation, apostille or legalisation immediately when the deadline is tight.
 
 5. **Shortlist local counsel and draft the instruction brief.**
    - Call `find_attorneys` for the refusing country with `practice` (`trademark` or `patent`), and `attorney_profile` by `slug` when checking a candidate's details. Present verified IPRwise members first, followed by public-source entries, with the IPRwise profile links returned by the tool.
