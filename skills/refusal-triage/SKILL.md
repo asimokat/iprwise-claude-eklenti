@@ -34,7 +34,7 @@ If the IPRwise tools (`madrid_mark`, `madrid_refusals`, `ip_deadline`, `madrid_o
    - Cite the official source URL returned by `country_ip_facts` and put in quotation marks only verbatim text from its `Quote` lines. Flag notarisation, apostille or legalisation immediately when the deadline is tight.
 
 5. **Shortlist local counsel and draft the instruction brief.**
-   - Call `find_attorneys` for the refusing country with `practice` (`trademark` or `patent`), and `attorney_profile` by `slug` when checking a candidate's details. Present verified IPRwise members first, followed by public-source entries, with their iprwise.com profile links.
+   - Call `find_attorneys` for the refusing country with `practice` (`trademark` or `patent`), and `attorney_profile` by `slug` when checking a candidate's details. Present verified IPRwise members first, followed by public-source entries, with the IPRwise profile links returned by the tool.
    - Deliver a concise triage report (IRN/application number, mark, refusing office, total vs. partial scope, statutory response deadline with source, local agent and POA requirements, specification amendment options, and 2 to 3 shortlisted attorneys) followed by a ready-to-send instruction brief setting an internal target 7 to 14 days before the statutory deadline.
 
 ## Rules

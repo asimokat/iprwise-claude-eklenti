@@ -22,9 +22,9 @@ If the IPRwise tools (`country_ip_facts`, `ip_deadline`, `official_fees`, `find_
 4. **Shortlist attorneys.** Call `find_attorneys` with the country, adding `practice` and `city` when they matter, and call `attorney_profile` by `slug` when inspecting a candidate's full public profile.
    - Present verified IPRwise members first and say what "verified" means: IPRwise checked their identity and professional registration.
    - Present the other entries as "from public sources" and name the source the tool gives.
-   - Suggest two or three candidates with their iprwise.com profile links.
+   - Suggest two or three candidates with the IPRwise profile links returned by the tool.
    - Never invent e-mail addresses, phone numbers or fees.
-   - If the list is thin, give the directory page from the tool's answer or mention posting a cross-border request on iprwise.com (public open requests can be viewed via `open_tasks`).
+   - If the list is thin, give the directory page from the tool's answer or mention posting a cross-border request on IPRwise (public open requests can be viewed via `open_tasks`).
 5. **Questions for the candidate before instructing:** a fee estimate split into official and professional fees, with currency and payment terms; the timeline; the documents needed and their formalities (original power of attorney, legalisation, translations); a conflict check; the attorney who will handle the file; the reporting language and channel.
 6. **Draft the instruction letter** using the template below, in the language the associate works in (English unless the user says otherwise).
 
