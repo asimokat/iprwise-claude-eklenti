@@ -8,7 +8,7 @@ This plugin connects Claude to IPRwise for global brand, patent, and industrial 
 
 | Part | What it does |
 |---|---|
-| `iprwise` connector | Connects to the IPRwise remote MCP server. 28 read-only tools (below). |
+| `iprwise` connector | Connects to the IPRwise remote MCP server. 32 read-only tools (below). |
 | `foreign-associate` skill | How to choose and instruct an attorney in another country: check the country's rules, deadlines and official fees, shortlist on IPRwise, write the instruction letter. |
 | `filing-strategy` skill | How to plan filings across several countries: Paris priority, Madrid, Hague, PCT and regional routes, statutory deadlines, official trademark fees, EPO/INPADOC patent family checks, country rules, Nice 2027 wording and the WIPO MGS wording of the specification in the filing language. |
 | `refusal-triage` skill | How to triage a WIPO Madrid provisional refusal or national office action: inspect the registration and refusal, compute the response deadline, check office refusal patterns, cut terms and the office's acceptance of replacement terms in WIPO MGS, verify POA/local representative rules, shortlist counsel and draft a brief. |
@@ -16,7 +16,7 @@ This plugin connects Claude to IPRwise for global brand, patent, and industrial 
 
 ## Tools
 
-All 28 tools are read-only (`readOnlyHint: true`). None writes anything to IPRwise. Tools under **Member office and watch tools** follow the exact visibility rules of the IPRwise website: only the office of the country in the signed-in member's IPRwise profile, showing the first 10 rows with the total for unverified members and the full list for verified members.
+All 32 tools are read-only (`readOnlyHint: true`). None writes anything to IPRwise. Tools under **Member office and watch tools** follow the exact visibility rules of the IPRwise website: only the office of the country in the signed-in member's IPRwise profile, showing the first 10 rows with the total for unverified members and the full list for verified members.
 
 **Reference, directory and marketplace (7)**
 
@@ -43,6 +43,15 @@ All 28 tools are read-only (`readOnlyHint: true`). None writes anything to IPRwi
 |---|---|
 | `epo_patent_search` | Searches 100M+ global patent publications (`EP`, `WO`, `US`, `CN`, `JP`, `KR`, `DE`, `GB`, `TR`, etc.) via official EPO Open Patent Services (OPS v3.2) by title/abstract keywords, applicant, inventor, IPC/CPC class, country code, publication date range, or raw CQL, with bibliographic summaries and Espacenet links. |
 | `epo_patent_dossier` | Complete patent dossier for any publication number (`EP1000000A1`, `WO2025012345A1`, `US10123456B2`, `TR202012345A2`): bibliographic data & abstract, INPADOC worldwide patent family members + major-hub jurisdiction coverage/gap snapshot, and INPADOC legal status events (grants, national phase entries, EP validations, lapses) with official Espacenet links. |
+
+**Official USPTO TSDR, TTAB & Patent File Wrapper tools (4)**
+
+| Tool | What it returns |
+|---|---|
+| `uspto_trademark_status` | Live U.S. federal trademark status, owners, attorney of record, Nice classes, goods/services, filing/publication/registration/renewal dates, and recent prosecution history by USPTO Serial Number or Registration Number via official USPTO TSDR, with official TSDR, TTABVUE and Assignment links. |
+| `uspto_trademark_proceedings` | Searches U.S. Trademark Decisions & Proceedings — Trademark Modernization Act Expungement/Reexamination (`ExpungReexam`), Petitions to the Director, and Administrative / TTAB proceedings via official USPTO Open Data Portal. |
+| `uspto_patent_search` | Searches U.S. patent applications and granted patents via official USPTO Patent File Wrapper API by keywords, applicant/assignee, inventor, CPC symbol, patent/application number, status, or filing date range with direct Patent Center links. |
+| `uspto_patent_dossier` | Complete U.S. Patent File Wrapper dossier for any U.S. application or granted patent number: examiner/art unit metadata, recorded USPTO patent assignments (reel/frame, assignors/assignees), parent/child continuity, and prosecution transactions. |
 
 **WIPO Madrid, Hague and PCT data (12)**
 
@@ -101,10 +110,10 @@ The tools return reference information, not legal advice. Rules and fees change;
 
 ## Türkçe
 
-Bu eklenti Claude'u IPRwise'a (dünya genelindeki fikri mülkiyet vekilleri ağı) bağlar. Cevabı Claude yazar; IPRwise kaynağıyla doğrulanmış veriyi sunar: 191 yargı çevresi için resmî kaynaktan birebir alıntılı ülke bilgileri, uluslararası başvuru yolları, tatil takvimli yasal süre ve resmî marka harcı hesaplayıcıları, Avrupa Patent Ofisi (EPO OPS v3.2) küresel patent araması ile INPADOC patent ailesi ve hukuki durum dosyası, 25.000+ kayıtlı IPRwise vekil rehberi, açık sınır ötesi iş talepleri (`open_tasks`), IP ofisi duyuruları, Nice 2027 değişiklikleri, WIPO Madrid Mal ve Hizmet Yöneticisi'nden (MGS) resmî mal/hizmet ifadeleri ve çevirileri ile WIPO Madrid, Lahey ve PCT verileri (**28 salt okunur alet** ve **4 skill**: yabancı vekil seçimi/talimatı, çok ülkeli başvuru stratejisi, geçici ret analizi ve portföy/ofis izleme özeti).
+Bu eklenti Claude'u IPRwise'a (dünya genelindeki fikri mülkiyet vekilleri ağı) bağlar. Cevabı Claude yazar; IPRwise kaynağıyla doğrulanmış veriyi sunar: 191 yargı çevresi için resmî kaynaktan birebir alıntılı ülke bilgileri, uluslararası başvuru yolları, tatil takvimli yasal süre ve resmî marka harcı hesaplayıcıları, Avrupa Patent Ofisi (EPO OPS v3.2) küresel patent araması ile INPADOC patent ailesi ve hukuki durum dosyası, 25.000+ kayıtlı IPRwise vekil rehberi, açık sınır ötesi iş talepleri (`open_tasks`), IP ofisi duyuruları, Nice 2027 değişiklikleri, WIPO Madrid Mal ve Hizmet Yöneticisi'nden (MGS) resmî mal/hizmet ifadeleri ve çevirileri WIPO Madrid, Lahey ve PCT verileri ile ABD USPTO resmi TSDR / TTAB / Patent File Wrapper sorguları (**32 salt okunur alet** ve **4 skill**: yabancı vekil seçimi/talimatı, çok ülkeli başvuru stratejisi, geçici ret analizi ve portföy/ofis izleme özeti).
 
 - **Hesap:** İlk araç kullanımında bağlayıcı IPRwise hesabıyla giriş ister. Ücretsiz hesap yeter; her kullanıcı kendi IPRwise hesabıyla bağlanır.
-- **28 aletin tamamı yalnız okur (`readOnlyHint: true`);** IPRwise'a hiçbir şey yazmaz. Soru metni ve alet girdileri sunucuda kaydedilmez.
+- **32 aletin tamamı yalnız okur (`readOnlyHint: true`);** IPRwise'a hiçbir şey yazmaz. Soru metni ve alet girdileri sunucuda kaydedilmez.
 - **Üye aletleri** (`domain_gaps`, `madrid_renewals`, `madrid_office_leads`, `madrid_portfolio`, `mark_watch_matches`) sitedeki kuralla çalışır: üye yalnız profilindeki ülkenin ofisini görür; doğrulanmamış üye ilk 10 satırı ve toplamı, doğrulanmış üye tam listeyi görür.
 - **MGS (`madrid_goods_services`):** mal ve hizmet ifadelerini WIPO'nun Madrid Mal ve Hizmet Yöneticisi'nde (MGS) canlı arar; sınıfı, temel numarayı, bütün yazımları, Türkçe dahil 24 dildeki resmî karşılığı ve seçilen ofisin her yazımı kabul edip etmediğini verir. Çağrı başına en çok 30 kalem, günde 30 çağrı; WIPO'ya yalnız sorulan terimler gider.
 - **Saklama:** günlük sayaç 12 ay sonra, süresi dolan bağlantı kayıtları 30 gün içinde silinir. Ayrıntı IPRwise gizlilik metninin 4. bölümündedir.

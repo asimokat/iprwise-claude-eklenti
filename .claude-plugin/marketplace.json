@@ -7,9 +7,9 @@
   "plugins": [
     {
       "name": "iprwise",
-      "version": "1.3.6",
+      "version": "1.4.0",
       "source": "./",
-      "description": "IPRwise: Trademark, Patent & WIPO IP (28 read-only tools) - global brand, patent & design protection across 191 jurisdictions: official IP rules, Paris/PCT/Madrid/Hague filing routes, USPTO/EUIPO/EPO/TURKPATENT deadlines & trademark filing costs/fees, EPO OPS global patent search & INPADOC family/legal status dossiers, WIPO provisional refusal & office action triage, Nice 2027 checks, WIPO MGS goods & services wording and translations, competitor watch, non-use & domain gaps, 25,000+ IP lawyers & attorneys (consented KYC-verified IPRwise members under GDPR Art. 6(1)(a)/(b) and public statutory IP registers such as EPO/EAPO under GDPR Art. 6(1)(f); immediate opt-out via profile Request removal form or privacy policy contact), and open cross-border IP tasks."
+      "description": "IPRwise: Trademark, Patent & WIPO IP (32 read-only tools) - global brand, patent & design protection across 191 jurisdictions: official IP rules, Paris/PCT/Madrid/Hague filing routes, USPTO/EUIPO/EPO/TURKPATENT deadlines & trademark filing costs/fees, EPO OPS global patent search & INPADOC family/legal status dossiers, USPTO TSDR trademark status, TTAB/TMA proceedings & USPTO Patent File Wrapper dossiers, WIPO provisional refusal & office action triage, Nice 2027 checks, WIPO MGS goods & services wording and translations, competitor watch, non-use & domain gaps, 25,000+ IP lawyers & attorneys (consented KYC-verified IPRwise members under GDPR Art. 6(1)(a)/(b) and public statutory IP registers such as EPO/EAPO under GDPR Art. 6(1)(f); immediate opt-out via profile Request removal form or privacy policy contact), and open cross-border IP tasks."
     }
   ]
 }
