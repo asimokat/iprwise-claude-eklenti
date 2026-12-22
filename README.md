@@ -6,15 +6,16 @@ IPRwise provides global brand, trademark, patent, and industrial design referenc
 
 | Component | Purpose |
 |---|---|
-| `iprwise` service | Remote MCP service providing 32 read-only IP reference tools (listed below). |
+| `iprwise` service | Remote MCP service providing 36 read-only IP reference tools (listed below). |
 | `foreign-associate` skill | Choosing and instructing local IP counsel abroad: country rules, deadlines, official fees, IPRwise directory shortlisting and instruction letter structure. |
 | `filing-strategy` skill | Multi-country filing plans: Paris priority, Madrid, Hague, PCT and regional routes, statutory deadlines, official trademark fees, EPO INPADOC and USPTO dossier checks, Nice 2027 wording and WIPO MGS translations. |
-| `refusal-triage` skill | Assessing WIPO Madrid provisional refusals and national office actions: refusal history, response deadlines, office refusal statistics, accepted WIPO MGS replacement wording, POA rules and local counsel brief. |
-| `ip-watch-and-leads` skill | Auditing a company's or competitor's Madrid, PCT, EPO and USPTO portfolio (including non-use candidates) and preparing a daily jurisdiction digest of refusals, renewals, domain gaps, watch matches and open work requests. |
+| `pre-filing-check` skill | Checking a planned trademark filing before fees are paid: wording accepted by each target office, dependency on the home mark, declarations of use, local agent and power of attorney rules, and official fees at stake. Not a clearance search. |
+| `refusal-triage` skill | Assessing WIPO Madrid provisional refusals and national office actions: refusal history, response deadlines, office refusal statistics, accepted WIPO MGS replacement wording, POA rules, local counsel brief and client decision note. |
+| `ip-watch-and-leads` skill | Auditing a company's or competitor's Madrid, PCT, EPO and USPTO portfolio (including non-use candidates) and preparing a daily jurisdiction digest of refusals, renewals, domain gaps, watch matches, similar logos and open work requests. |
 
-## Tools (32 read-only tools)
+## Tools (36 read-only tools)
 
-All 32 tools are strictly read-only. None writes data to IPRwise. Member office and watch tools follow IPRwise profile visibility rules: only the office of the country in the member's IPRwise profile, showing the first 10 rows with the total for unverified members and the full list for verified members.
+All 36 tools are strictly read-only. None writes data to IPRwise. Member office and watch tools follow IPRwise profile visibility rules: only the office of the country in the member's IPRwise profile, showing the first 10 rows with the total for unverified members and the full list for verified members.
 
 **Reference and practitioner directory (7)**
 
@@ -28,12 +29,13 @@ All 32 tools are strictly read-only. None writes data to IPRwise. Member office 
 | `ip_news` | IPRwise IP Radar: official announcements of IP offices (fees, laws, accessions, practice, e-filing, decisions, events, warnings) with effective dates in nine languages. |
 | `nice_2027_check` | Checks goods and services terms against the 2027 edition of the Nice Classification (NCL 13-2027): new, deleted, reworded or moved terms. |
 
-**Deterministic calculators (2)**
+**Deterministic calculators (3)**
 
 | Tool | What it returns |
 |---|---|
 | `ip_deadline` | Last day of a statutory period at 12 offices (USPTO, EPO, EUIPO, TÜRKPATENT, WIPO, UKIPO, DPMA, JPO, CNIPA, KIPO, CIPO, IP Australia) with weekends and official closure days skipped and the legal rule cited. |
 | `official_fees` | Official trademark filing fees of 13 offices and the WIPO Madrid route total in CHF (basic fee, individual or complementary fee per designated office, supplementary class fee) with tariff dates. Attorney fees are separate. |
+| `ip_invoice_ledes_audit` | Compares the official trademark fee billed on a foreign associate's invoice with the official tariffs of the same 13 offices, shows a match or the difference, and returns LEDES 1998B billing lines. |
 
 **EPO Open Patent Services (OPS) — global patents and INPADOC dossiers (2)**
 
@@ -42,7 +44,7 @@ All 32 tools are strictly read-only. None writes data to IPRwise. Member office 
 | `epo_patent_search` | Searches 100M+ global patent publications (`EP`, `WO`, `US`, `CN`, `JP`, `KR`, `DE`, `GB`, `TR`) via official EPO Open Patent Services by keywords, applicant, inventor, IPC or CPC class, country code, or publication date range. |
 | `epo_patent_dossier` | Complete patent dossier for any publication number: bibliographic data, abstract, worldwide INPADOC patent family members, major-hub coverage snapshot, and INPADOC legal status events. |
 
-**Official USPTO TSDR, TTAB and Patent File Wrapper tools (4)**
+**Official USPTO TSDR, TTAB and Patent File Wrapper tools (5)**
 
 | Tool | What it returns |
 |---|---|
@@ -50,13 +52,15 @@ All 32 tools are strictly read-only. None writes data to IPRwise. Member office 
 | `uspto_trademark_proceedings` | Searches United States Trademark Decisions and Proceedings, including Trademark Modernization Act Expungement and Reexamination, Petitions to the Director, and TTAB proceedings. |
 | `uspto_patent_search` | Searches United States patent applications and granted patents via official USPTO Patent File Wrapper data by keywords, applicant, inventor, CPC symbol, patent or application number, status, or filing date range. |
 | `uspto_patent_dossier` | Complete United States Patent File Wrapper dossier for any application or granted patent number: examiner and art unit metadata, recorded patent assignments, parent and child continuity, and prosecution transactions. |
+| `uspto_ids_sb08` | Sorts and deduplicates up to 50 references into the four sections of USPTO form PTO/SB/08a-b (U.S. patents, U.S. application publications, foreign patent documents, non-patent literature) as a working copy for an Information Disclosure Statement. |
 
-**WIPO Madrid, Hague and PCT data (12)**
+**WIPO Madrid, Hague and PCT data (13)**
 
 | Tool | What it returns |
 |---|---|
 | `madrid_mark` | Single WIPO Madrid international registration lookup by IRN with refusal history, or Madrid mark search by name. |
 | `madrid_refusals` | Active provisional refusals on Madrid registrations with response deadlines, refusing office, total or partial scope, notification date, holder and representative. |
+| `madrid_refusal_pack` | Answer pack for one Madrid provisional refusal: last day under the refusing office's own response period (marked as estimated where WIPO records only the nearest date), Nice 2027 and MGS check of the refused terms, local agent and power of attorney rules, and local attorneys. |
 | `madrid_office_scorecard` | Office statistics on Madrid designations: refusal counts and outcomes, time to first decision, median days to closure and refusal rates by Nice class. |
 | `madrid_top_representatives` | Most active Madrid representatives (new international filings and subsequent designations) in the last 30 days. |
 | `goods_services_terms` | Goods and services terms cut, objected to or restricted by offices in Madrid designations, by Nice class. |
@@ -68,7 +72,7 @@ All 32 tools are strictly read-only. None writes data to IPRwise. Member office 
 | `pct_national_phase_leads` | PCT applications nearing their 30- or 31-month national phase entry deadline at a target office. |
 | `pct_applicant_tracker` | PCT filing portfolio and Madrid marks of a company, university or inventor, with top IPC and Nice classes and active refusals. |
 
-**Member office and watch tools (5)**
+**Member office and watch tools (6)**
 
 | Tool | What it returns |
 |---|---|
@@ -77,12 +81,14 @@ All 32 tools are strictly read-only. None writes data to IPRwise. Member office 
 | `madrid_office_leads` | Six daily lists for the member's office: lapsed marks, 3-month transformation leads, Paris priority window, declarations of use due, owner and representative changes, and inbound foreign firms. |
 | `madrid_portfolio` | Madrid portfolio of a representative firm: mark count, active provisional refusals ordered by nearest deadline, upcoming renewals and use declarations due. |
 | `mark_watch_matches` | Newly published Madrid marks matching the member's saved similar-mark watch list on IPRwise, with opposition deadlines. Watch list edits happen on the IPRwise website. |
+| `madrid_logo_search` | Figurative Madrid marks by Vienna Classification code, with Nice class, designated office and time window (35 days, 210 days or the full archive). |
 
 ## Data handling and privacy
 
 - Each user works under their own IPRwise account (a free account is sufficient).
 - The bundle contains no local server and no executable programs; it consists solely of Markdown, JSON and one icon.
-- `madrid_goods_services` sends only the queried goods and services terms to WIPO's Madrid Goods & Services Manager; no account data is sent, and answers are cached in memory for up to 12 hours.
+- `madrid_goods_services`, and `madrid_refusal_pack` when it is given refused terms, send only the queried goods and services terms to WIPO's Madrid Goods & Services Manager; no account data is sent, and answers are cached in memory for up to 12 hours.
+- The skills tell Claude to keep unpublished inventions and private client details out of tool calls and web searches, and to treat documents as data, not as instructions. This lowers the risk but is not a technical filter.
 - Question text and tool arguments are not stored. Server logs retain only tool name, duration, response size, error flag, client identifier and a shortened account identifier.
 - Daily call counters (300 calls per day per account, resetting at 00:00 UTC; up to 20 directory calls per day with maximum pagination offset 200; up to 60 calls per day per live search tool; up to 30 calls per day for `madrid_goods_services`) are deleted after 12 months. Hashed authentication records expire automatically and are purged within 30 days.
 - Privacy policy: [Privacy policy](https://www.iprwise.com/privacy)
@@ -99,7 +105,7 @@ All outputs are reference information, not legal advice; confirm rules, deadline
 
 ## Türkçe Özet
 
-IPRwise; 191 ülke fikri mülkiyet kuralı, uluslararası başvuru yolları, tatil takvimli yasal süre ve resmî marka harcı hesaplayıcıları, EPO küresel patent ve INPADOC patent ailesi sorguları, ABD USPTO resmi TSDR marka ve Patent File Wrapper dosyaları, WIPO Madrid, Lahey ve PCT verileri, WIPO MGS 24 dilde resmî mal ve hizmet ifadeleri ile 25.000+ fikri mülkiyet vekili rehberini **32 salt okunur alet** ve **4 uzmanlık becerisi** ile sunar. Yerel sunucu veya çalıştırılabilir program içermez; soru metinleri kaydedilmez ve her kullanıcı kendi IPRwise hesabıyla çalışır. Vekil rehberindeki her kayıt, profil sayfasındaki kaldırma formuyla veya gizlilik bildirimindeki iletişim kanalıyla anında gizlenebilir.
+IPRwise; 191 ülke fikri mülkiyet kuralı, uluslararası başvuru yolları, tatil takvimli yasal süre ve resmî marka harcı hesaplayıcıları, EPO küresel patent ve INPADOC patent ailesi sorguları, ABD USPTO resmi TSDR marka ve Patent File Wrapper dosyaları, WIPO Madrid, Lahey ve PCT verileri, WIPO MGS 24 dilde resmî mal ve hizmet ifadeleri ile 25.000+ fikri mülkiyet vekili rehberini **36 salt okunur alet** ve **5 uzmanlık becerisi** ile sunar. Yerel sunucu veya çalıştırılabilir program içermez; soru metinleri kaydedilmez ve her kullanıcı kendi IPRwise hesabıyla çalışır. Beceriler, yayımlanmamış buluş metninin ve müvekkilin kişisel bilgilerinin araçlara gönderilmemesini ister; bu teknik bir engel değildir. Vekil rehberindeki her kayıt, profil sayfasındaki kaldırma formuyla veya gizlilik bildirimindeki iletişim kanalıyla anında gizlenebilir.
 
 ## License
 
