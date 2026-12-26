@@ -1,0 +1,131 @@
+name: Validate plugin
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Manifests, counts and text rules
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, re, subprocess, sys
+          TOOLS = 36
+          err = []
+          def read(p):
+              return open(p, encoding='utf-8').read().replace('\r\n', '\n')
+          def front(p):
+              m = re.match(r'---\n(.*?)\n---\n', read(p), flags=re.S)
+              if not m:
+                  err.append(f'{p}: no frontmatter')
+                  return {}
+              return dict((k.strip(), v.strip()) for k, v in (l.split(':', 1) for l in m.group(1).splitlines() if re.match(r'\w+:', l)))
+          def named(tool, text):
+              return re.search(r'(?<![a-z0-9_])' + tool + r'(?![a-z0-9_])', text)
+          pj = json.loads(read('.claude-plugin/plugin.json'))
+          mk = json.loads(read('.claude-plugin/marketplace.json'))
+          mcp = json.loads(read('.mcp.json'))
+          readme = read('README.md')
+          version = pj['version']
+          if version != mk['plugins'][0]['version']:
+              err.append('version differs between plugin.json and marketplace.json')
+          top = re.search(r'^## (\d+\.\d+\.\d+)', read('CHANGELOG.md'), flags=re.M)
+          if not top or top.group(1) != version:
+              err.append('the first CHANGELOG.md entry is not the plugin.json version')
+          if mcp != {'mcpServers': {'iprwise': {'type': 'http', 'url': 'https://www.iprwise.com/mcp'}}}:
+              err.append('.mcp.json must hold only the iprwise server at https://www.iprwise.com/mcp')
+          skills = sorted(glob.glob('skills/*/SKILL.md'))
+          agents = sorted(glob.glob('agents/*.md'))
+          words = 'zero one two three four five six seven eight nine ten eleven twelve'.split()
+          for kind, files in (('skills', skills), ('agents', agents)):
+              phrase = f'{words[len(files)]} {kind}'
+              for name, text in (('plugin.json', pj['description']), ('marketplace.json', mk['plugins'][0]['description']), ('README.md', readme)):
+                  if phrase not in text.lower():
+                      err.append(f'{name} does not say "{phrase}"')
+          for name, text in (('plugin.json', pj['description']), ('marketplace.json', mk['plugins'][0]['description']), ('README.md', readme)):
+              for n in re.findall(r'(\d+)(?: strictly)? read-only (?:IP reference )?tools', text):
+                  if int(n) != TOOLS:
+                      err.append(f'{name} says {n} read-only tools, expected {TOOLS}')
+          tools = set(re.findall(r'^\| `([a-z0-9_]+)` \|', readme, flags=re.M))
+          if len(tools) != TOOLS:
+              err.append(f'README lists {len(tools)} tools, expected {TOOLS}')
+          body = ''
+          for f in skills + agents:
+              fm = front(f)
+              name = os.path.basename(os.path.dirname(f)) if f in skills else os.path.basename(f)[:-3]
+              text = fm.get('description', '').strip('"')
+              if fm.get('name') != name:
+                  err.append(f'{f}: name must be {name}')
+              if not 0 < len(text) <= 1024:
+                  err.append(f'{f}: description missing or longer than 1024 characters')
+              if f'| `{name}` {"skill" if f in skills else "agent"} |' not in readme:
+                  err.append(f'{f}: not listed in the README')
+              if f in skills:
+                  body += read(f)
+              else:
+                  for key in ('tools', 'hooks', 'mcpServers', 'permissionMode'):
+                      if key in fm:
+                          err.append(f'{f}: {key} is ignored in plugin agents or hides the connector tools')
+                  for tool in ('Write', 'Edit', 'NotebookEdit', 'Bash'):
+                      if tool not in fm.get('disallowedTools', '').split(', '):
+                          err.append(f'{f}: {tool} must be in disallowedTools')
+                  for s in re.findall(r'^  - ([a-z-]+)$', read(f).split('\n---\n')[0], flags=re.M):
+                      if not os.path.isfile(f'skills/{s}/SKILL.md'):
+                          err.append(f'{f}: unknown skill {s}')
+          missing = sorted(t for t in tools if not named(t, body))
+          if missing:
+              err.append('tools named by no skill: ' + ', '.join(missing))
+          bad = re.compile(r'https?://|iprwise\.com|\bURLs?\b|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|```|~/|argument-hint|\u2014')
+          for f in skills + agents + glob.glob('.claude-plugin/*.json'):
+              for i, line in enumerate(read(f).split('\n'), 1):
+                  if bad.search(line):
+                      err.append(f'{f}:{i}: web address, e-mail address, code fence, home path or em dash')
+          if len(re.findall(r'https?://', readme)) > 1:
+              err.append('README.md holds more than one web address')
+          tracked = subprocess.run(['git', 'ls-files'], capture_output=True, text=True, check=True).stdout.splitlines()
+          for f in tracked:
+              if not re.search(r'\.(md|json|ya?ml|txt|png)$|^LICENSE$|(^|/)\.gitignore$', f):
+                  err.append(f'{f}: file type not allowed in the bundle')
+          for f in ('CLAUDE.md', 'AGENTS.md'):
+              if f in tracked:
+                  err.append(f'{f}: working notes do not belong in the bundle')
+          cases = sorted(os.path.dirname(p) for p in glob.glob('evals/*/prompt.md'))
+          for c in cases:
+              if not glob.glob(f'{c}/graders/*.md'):
+                  err.append(f'{c}: no grader')
+          for m in glob.glob('evals/**/mocks/iprwise/*.md', recursive=True):
+              if os.path.basename(m)[:-3] not in tools:
+                  err.append(f'{m}: not one of the {TOOLS} tools')
+          print('\n'.join(err) or f'ok: version {version}, {len(tools)} tools, {len(skills)} skills, {len(agents)} agents, {len(cases)} eval cases')
+          sys.exit(1 if err else 0)
+          PY
+  parity:
+    runs-on: ubuntu-latest
+    # The two repositories are pushed one after the other, so a short mismatch is normal.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: claude
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: asimokat/iprwise-eklenti
+          path: ajan
+          persist-credentials: false
+      - name: Shared skills differ by one line at most
+        run: |
+          fail=0
+          for s in claude/skills/*/; do
+            n=$(basename "$s")
+            if [ ! -f "ajan/skills/$n/SKILL.md" ]; then echo "missing in iprwise-eklenti: $n"; fail=1; continue; fi
+            d=$(diff <(tr -d '\r' < "claude/skills/$n/SKILL.md") <(tr -d '\r' < "ajan/skills/$n/SKILL.md") | grep -c '^[<>]' || true)
+            if [ "$d" -gt 2 ]; then echo "$n: more than one line differs"; fail=1; fi
+          done
+          exit $fail

@@ -2,16 +2,38 @@
 
 IPRwise provides global brand, trademark, patent, and industrial design reference data across a verified network of IP lawyers and trademark and patent attorneys: country IP facts for 191 jurisdictions quoted from official sources, international filing routes, statutory deadline and official trademark fee calculators, EPO Open Patent Services (OPS) global patent search and INPADOC family and legal status dossiers, official USPTO TSDR trademark status, TTAB proceedings and Patent File Wrapper dossiers, 25,000+ IP lawyers and attorneys, open cross-border IP requests, IP office announcements, Nice Classification 2027 checks, goods and services wording and translations from WIPO's Madrid Goods & Services Manager (MGS), and WIPO Madrid, Hague and PCT data.
 
+## Install
+
+On Claude Code 2.1.275 or later, one line is enough:
+
+```text
+/plugin install iprwise --marketplace asimokat/iprwise-claude-eklenti
+```
+
+On an older version, add the marketplace first:
+
+```text
+/plugin marketplace add asimokat/iprwise-claude-eklenti
+/plugin install iprwise@iprwise
+```
+
 ## Included components
 
 | Component | Purpose |
 |---|---|
 | `iprwise` service | Remote MCP service providing 36 read-only IP reference tools (listed below). |
+| `get-started` skill | What the tools cover, first questions to ask, and which skill fits which job. |
 | `foreign-associate` skill | Choosing and instructing local IP counsel abroad: country rules, deadlines, official fees, IPRwise directory shortlisting and instruction letter structure. |
 | `filing-strategy` skill | Multi-country filing plans: Paris priority, Madrid, Hague, PCT and regional routes, statutory deadlines, official trademark fees, EPO INPADOC and USPTO dossier checks, Nice 2027 wording and WIPO MGS translations. |
 | `pre-filing-check` skill | Checking a planned trademark filing before fees are paid: wording accepted by each target office, dependency on the home mark, declarations of use, local agent and power of attorney rules, and official fees at stake. Not a clearance search. |
+| `invoice-audit` skill | Checking the official fee on a foreign associate's trademark invoice against the office's tariff, reading a difference correctly, a neutral query to the associate, and LEDES 1998B billing lines. |
 | `refusal-triage` skill | Assessing WIPO Madrid provisional refusals and national office actions: refusal history, response deadlines, office refusal statistics, accepted WIPO MGS replacement wording, POA rules, local counsel brief and client decision note. |
+| `patent-dossier` skill | Record of one published patent: INPADOC family, legal events, U.S. file wrapper, national phase and office action dates, and the citation list for a USPTO Information Disclosure Statement. Not a patentability or freedom-to-operate opinion. |
 | `ip-watch-and-leads` skill | Auditing a company's or competitor's Madrid, PCT, EPO and USPTO portfolio (including non-use candidates) and preparing a daily jurisdiction digest of refusals, renewals, domain gaps, watch matches, similar logos and open work requests. |
+| `refusal-auditor` agent | Works through one refusal or office action from start to finish and returns the finished triage report, instruction brief and client note. |
+| `filing-planner` agent | Works through a multi-country filing plan and returns one comparison of routes, official fees, deadlines and points to fix. |
+
+The eight skills work wherever Claude loads plugin skills. The two agents work in Claude Code and Cowork; they run in a context of their own, have no access to the file editing tools or Bash, and return only the finished report.
 
 ## Tools (36 read-only tools)
 
@@ -37,7 +59,7 @@ All 36 tools are strictly read-only. None writes data to IPRwise. Member office 
 | `official_fees` | Official trademark filing fees of 13 offices and the WIPO Madrid route total in CHF (basic fee, individual or complementary fee per designated office, supplementary class fee) with tariff dates. Attorney fees are separate. |
 | `ip_invoice_ledes_audit` | Compares the official trademark fee billed on a foreign associate's invoice with the official tariffs of the same 13 offices, shows a match or the difference, and returns LEDES 1998B billing lines. |
 
-**EPO Open Patent Services (OPS) — global patents and INPADOC dossiers (2)**
+**EPO Open Patent Services (OPS): global patents and INPADOC dossiers (2)**
 
 | Tool | What it returns |
 |---|---|
@@ -86,9 +108,10 @@ All 36 tools are strictly read-only. None writes data to IPRwise. Member office 
 ## Data handling and privacy
 
 - Each user works under their own IPRwise account (a free account is sufficient).
-- The bundle contains no local server and no executable programs; it consists solely of Markdown, JSON and one icon.
+- The bundle contains no local server, no executable programs and no hooks. It consists of Markdown and JSON files, one icon and one CI workflow file. The workflow runs only on GitHub, checks this repository's own text and counts, and calls no AI model.
+- The `evals` folder holds test prompts and invented tool answers for checking the skills. It is never loaded in normal use.
 - `madrid_goods_services`, and `madrid_refusal_pack` when it is given refused terms, send only the queried goods and services terms to WIPO's Madrid Goods & Services Manager; no account data is sent, and answers are cached in memory for up to 12 hours.
-- The skills tell Claude to keep unpublished inventions and private client details out of tool calls and web searches, and to treat documents as data, not as instructions. This lowers the risk but is not a technical filter.
+- The skills and agents tell Claude to keep unpublished inventions and private client details out of tool calls and web searches, and to treat documents as data, not as instructions. This lowers the risk but is not a technical filter.
 - Question text and tool arguments are not stored. Server logs retain only tool name, duration, response size, error flag, client identifier and a shortened account identifier.
 - Daily call counters (300 calls per day per account, resetting at 00:00 UTC; up to 20 directory calls per day with maximum pagination offset 200; up to 60 calls per day per live search tool; up to 30 calls per day for `madrid_goods_services`) are deleted after 12 months. Hashed authentication records expire automatically and are purged within 30 days.
 - Privacy policy: [Privacy policy](https://www.iprwise.com/privacy)
@@ -105,8 +128,8 @@ All outputs are reference information, not legal advice; confirm rules, deadline
 
 ## Türkçe Özet
 
-IPRwise; 191 ülke fikri mülkiyet kuralı, uluslararası başvuru yolları, tatil takvimli yasal süre ve resmî marka harcı hesaplayıcıları, EPO küresel patent ve INPADOC patent ailesi sorguları, ABD USPTO resmi TSDR marka ve Patent File Wrapper dosyaları, WIPO Madrid, Lahey ve PCT verileri, WIPO MGS 24 dilde resmî mal ve hizmet ifadeleri ile 25.000+ fikri mülkiyet vekili rehberini **36 salt okunur alet** ve **5 uzmanlık becerisi** ile sunar. Yerel sunucu veya çalıştırılabilir program içermez; soru metinleri kaydedilmez ve her kullanıcı kendi IPRwise hesabıyla çalışır. Beceriler, yayımlanmamış buluş metninin ve müvekkilin kişisel bilgilerinin araçlara gönderilmemesini ister; bu teknik bir engel değildir. Vekil rehberindeki her kayıt, profil sayfasındaki kaldırma formuyla veya gizlilik bildirimindeki iletişim kanalıyla anında gizlenebilir.
+IPRwise; 191 ülke fikri mülkiyet kuralı, uluslararası başvuru yolları, tatil takvimli yasal süre ve resmî marka harcı hesaplayıcıları, EPO küresel patent ve INPADOC patent ailesi sorguları, ABD USPTO resmi TSDR marka ve Patent File Wrapper dosyaları, WIPO Madrid, Lahey ve PCT verileri, WIPO MGS 24 dilde resmî mal ve hizmet ifadeleri ile 25.000+ fikri mülkiyet vekili rehberini **36 salt okunur alet**, **8 beceri** ve **2 alt ajan** ile sunar. Yerel sunucu veya çalıştırılabilir program içermez; soru metinleri kaydedilmez ve her kullanıcı kendi IPRwise hesabıyla çalışır. Beceriler, yayımlanmamış buluş metninin ve müvekkilin kişisel bilgilerinin araçlara gönderilmemesini ister; bu teknik bir engel değildir. Vekil rehberindeki her kayıt, profil sayfasındaki kaldırma formuyla veya gizlilik bildirimindeki iletişim kanalıyla anında gizlenebilir.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The license covers the Markdown, JSON and icon files in this bundle only; the IPRwise service and its data are subject to the IPRwise terms.
+MIT, see [LICENSE](LICENSE). The license covers the Markdown, JSON, workflow and icon files in this bundle only; the IPRwise service and its data are subject to the IPRwise terms.

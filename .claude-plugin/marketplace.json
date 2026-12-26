@@ -3,13 +3,26 @@
   "owner": {
     "name": "IPRwise"
   },
-  "description": "IPRwise plugins for Claude.",
+  "description": "IPRwise for Claude: trademark, patent, design and WIPO data with official sources, 36 read-only tools, eight skills and two agents.",
   "plugins": [
     {
       "name": "iprwise",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "source": "./",
-      "description": "IPRwise: Trademark, Patent & WIPO IP (36 read-only tools) - global brand, patent & design protection across 191 jurisdictions: official IP rules, Paris/PCT/Madrid/Hague filing routes, USPTO/EUIPO/EPO/TURKPATENT deadlines & trademark filing costs/fees, EPO OPS global patent search & INPADOC family/legal status dossiers, USPTO TSDR trademark status, TTAB/TMA proceedings & USPTO Patent File Wrapper dossiers, trademark check before filing, WIPO provisional refusal & office action triage, Nice 2027 checks, WIPO MGS goods & services wording and translations, competitor watch, logo search, non-use & domain gaps, official-fee invoice audit & LEDES export, USPTO IDS listing, 25,000+ IP lawyers & attorneys (consented KYC-verified IPRwise members under GDPR Art. 6(1)(a)/(b) and public statutory IP registers such as EPO/EAPO under GDPR Art. 6(1)(f); immediate opt-out via profile Request removal form or privacy policy contact), and open cross-border IP tasks."
+      "category": "legal",
+      "keywords": [
+        "trademark",
+        "patent",
+        "intellectual property",
+        "industrial design",
+        "wipo",
+        "madrid protocol",
+        "pct",
+        "provisional refusal",
+        "official fees",
+        "ip deadline"
+      ],
+      "description": "Trademark, patent and design research for IP attorneys and brand owners (36 read-only tools, eight skills, two agents): IP rules for 191 countries with official sources, WIPO Madrid refusals and renewals, USPTO and EPO patent and trademark dossiers, statutory deadlines skipping office closures, official filing fees and associate invoice checks, Nice 2027 and WIPO MGS wording, PCT and Hague data, and 25,000+ local IP attorneys. Reference information, not legal advice."
     }
   ]
 }

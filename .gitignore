@@ -3,3 +3,6 @@ Thumbs.db
 desktop.ini
 .DS_Store
 __MACOSX/
+
+# Eval sonuclari yerelde kalir
+evals/results/
